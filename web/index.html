@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Onionite Live RGB — Audio & Game Ambilight</title>
+  <link rel="icon" href="/web/app_icon.ico" />
+  <link rel="stylesheet" href="/web/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>DPKB_ONIONITE_87_ANSI — Live RGB</h1>
+        <div class="badges">
+          <span id="kbBadge" class="badge">HID: поиск 342D:E40F...</span>
+          <span id="wsBadge" class="badge">Сервер: подключение...</span>
+          <span id="flashBadge" class="badge safe">Flash writes: 0 (RAM-only 0x21)</span>
+          <span id="fpsBadge" class="badge">0 FPS</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="btnLang" class="btn small" title="Switch language / Переключить язык">EN</button>
+        <button id="btnToggleStream" class="btn warn">Пауза</button>
+        <a href="/web/flasher.html" class="btn link" data-i18n="flasherBtn">Прошивка / Бэкап</a>
+      </div>
+    </header>
+
+    <section class="panel controls">
+      <div class="mode-group">
+        <label data-i18n="modeLabel">Режим подсветки</label>
+        <div class="mode-buttons" id="modeButtons">
+          <button class="mode-btn active" data-mode="audio_spectrum" data-i18n="modeSpectrum">Звук: CAVA</button>
+          <button class="mode-btn" data-mode="audio_pulse" data-i18n="modePulse">Звук: Бас-пульс</button>
+          <button class="mode-btn" data-mode="screen_ambilight" data-i18n="modeAmbilight">Игры: Ambilight</button>
+          <button class="mode-btn" data-mode="hybrid" data-i18n="modeHybrid">Гибрид (Игра + Бас)</button>
+        </div>
+      </div>
+
+      <div class="sub-row" id="cavaOptions">
+        <div class="mode-group">
+          <label data-i18n="cavaLayoutLabel">Раскладка CAVA</label>
+          <div class="mode-buttons" id="cavaLayoutButtons">
+            <button class="mode-btn active" data-layout="center" data-i18n="layoutCenter">Из центра</button>
+            <button class="mode-btn" data-layout="linear" data-i18n="layoutLinear">Слева направо</button>
+          </div>
+        </div>
+        <div class="mode-group">
+          <label data-i18n="cavaColorLabel">Цвет CAVA</label>
+          <div class="mode-buttons" id="cavaColorButtons">
+            <button class="mode-btn active" data-color="classic" data-i18n="colorClassic">Зелёный → Красный</button>
+            <button class="mode-btn" data-color="white" data-i18n="colorWhite">Белый (CAVA)</button>
+            <button class="mode-btn" data-color="rainbow" data-i18n="colorRainbow">Радуга</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-row" id="screenOptions" style="display: none;">
+        <div class="mode-group">
+          <label data-i18n="monitorLabel">Монитор для захвата</label>
+          <select id="monitorSelect" class="select-input"></select>
+        </div>
+      </div>
+
+      <div class="sliders">
+        <div class="ctrl">
+          <label>FPS: <span id="valFps">45</span></label>
+          <input id="inpFps" type="range" min="15" max="60" value="45" />
+        </div>
+        <div class="ctrl">
+          <label><span data-i18n="lblBright">Яркость</span>: <span id="valBright">4</span></label>
+          <input id="inpBright" type="range" min="1" max="4" value="4" />
+        </div>
+        <div class="ctrl">
+          <label><span data-i18n="lblGain">Чувствительность звука</span>: <span id="valGain">1.15</span>x</label>
+          <input id="inpGain" type="range" min="0.3" max="3.0" step="0.05" value="1.15" />
+        </div>
+        <div class="ctrl">
+          <label><span data-i18n="lblSat">Насыщенность экрана</span>: <span id="valSat">1.55</span>x</label>
+          <input id="inpSat" type="range" min="0.8" max="2.6" step="0.05" value="1.55" />
+        </div>
+        <div class="ctrl">
+          <label><span data-i18n="lblSmooth">Плавность (EMA)</span>: <span id="valSmooth">0.40</span></label>
+          <input id="inpSmooth" type="range" min="0.10" max="0.95" step="0.05" value="0.40" />
+        </div>
+        <div class="ctrl">
+          <label data-i18n="lblHue">Сдвиг палитры</label>
+          <input id="inpHue" type="range" min="0" max="1" step="0.02" value="0" />
+        </div>
+      </div>
+
+      <div class="source-row">
+        <span id="audioSource" class="muted">Звук: ожидание...</span>
+        <span id="screenSource" class="muted">Экран: ожидание...</span>
+      </div>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="preview-header">
+        <span data-i18n="previewTitle">Живая карта 87 клавиш</span>
+      </div>
+      <div class="keyboard" id="keyboardView"></div>
+    </section>
+  </div>
+  <script src="/web/i18n.js"></script>
+  <script src="/web/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Python / PyInstaller artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+build/
+dist/
+*.exe
+*.spec.bak
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Firmware binaries & user-specific keyboard state backups
+# Stock V28 is fetched and verified automatically by scripts/build_exe.ps1
+backup/*.bin
+backup/keyboard_state_backup.json
+firmware/*.bin
+
+# Runtime logs & local config
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+fastapi==0.165.0
+uvicorn==0.55.0
+websockets==17.4
+numpy==2.5.5
+pillow==13.0.0
+pyaudiowpatch==0.2.12.9
+mss==10.2.0
+pystray==0.19.5
+pywebview==6.2.1
+requests==2.34.2
+pytest==9.2.0
+pyinstaller==6.22.3

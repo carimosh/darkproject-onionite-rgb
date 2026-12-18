@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Onionite — Прошивка и Бэкап</title>
+  <link rel="icon" href="/web/app_icon.ico" />
+  <style>
+    :root { color-scheme: dark; --bg: #0b0d13; --card: #141824; --border: #252c3f; --accent: #4f8cff; --ok: #2ecc71; --warn: #f39c12; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: #e6ebf5; padding: 22px; }
+    .wrap { max-width: 880px; margin: 0 auto; display: grid; gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 19px; }
+    h2 { margin: 0 0 10px; font-size: 15px; color: #b7c0d0; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn { background: #22293b; color: #fff; border: 1px solid #35405c; border-radius: 8px; padding: 9px 14px; font-size: 13px; cursor: pointer; text-decoration: none; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); }
+    .btn.warn { background: #5a3e10; border-color: var(--warn); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; background: #1d2333; border: 1px solid var(--border); }
+    .pill.ok { border-color: var(--ok); color: var(--ok); }
+    .pill.warn { border-color: var(--warn); color: var(--warn); }
+    .btn.small { padding: 5px 10px; font-size: 12px; }
+    .actions { display: flex; gap: 8px; align-items: center; }
+    .bar-bg { width: 100%; height: 10px; background: #0b0d12; border-radius: 6px; overflow: hidden; margin-top: 10px; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.15s linear; }
+    pre { background: #0a0c10; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 12px; max-height: 260px; overflow: auto; white-space: pre-wrap; margin: 0; }
+    .muted { color: #8c96a8; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="top">
+        <h1 data-i18n="flasherHeading">Прошивка и Бэкап (нативный HID)</h1>
+        <div class="actions">
+          <button id="btnLang" class="btn small">EN</button>
+          <a href="/" class="btn" data-i18n="flasherBack">← Назад к подсветке</a>
+        </div>
+      </div>
+      <div class="row" style="margin-top: 12px;">
+        <span id="kbStatus" class="pill" data-i18n="flasherChecking">Проверка устройства...</span>
+        <span id="fwVersion" class="pill">FW: —</span>
+      </div>
+      <p class="muted" style="margin: 10px 0 0;" data-i18n="flasherDesc">
+        Прошивка и восстановление стокового бэкапа DPKB_ONIONITE_87_ANSI_V28_stock.bin работают напрямую через Windows HID внутри приложения. Во время записи USB-кабель не отключать.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="flasherControls">Управление прошивкой</h2>
+      <div class="row">
+        <button id="btnRefresh" class="btn" data-i18n="flasherRefresh">Проверить клавиатуру</button>
+        <button id="btnFlashPatch" class="btn primary" data-i18n="flasherPatch">Прошить RAM-Direct V28 патч</button>
+        <button id="btnFlashStock" class="btn warn" data-i18n="flasherStock">Откатиться на STOCK V28 бэкап</button>
+      </div>
+      <div class="bar-bg"><div id="progressBar" class="bar-fill"></div></div>
+      <p id="progressText" class="muted" style="margin: 8px 0 0;" data-i18n="flasherWaiting">Ожидание...</p>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="flasherLog">Журнал</h2>
+      <pre id="log"></pre>
+    </div>
+  </div>
+  <script src="/web/i18n.js"></script>
+  <script src="/web/flasher.js"></script>
+</body>
+</html>
