@@ -5,7 +5,11 @@ a = Analysis(
     ['app_main.py'],
     pathex=[],
     binaries=[],
-    datas=[('web', 'web'), ('backup', 'backup'), ('firmware', 'firmware')],
+    datas=[
+        ('web', 'web'),
+        ('backup/DPKB_ONIONITE_87_ANSI_V28_stock.bin', 'backup'),
+        ('firmware/onionite_v28_ram_direct.bin', 'firmware'),
+    ],
     hiddenimports=['uvicorn.logging', 'uvicorn.loops.auto', 'uvicorn.protocols.http.auto', 'uvicorn.protocols.websockets.auto', 'uvicorn.lifespan.on', 'websockets', 'pystray._win32', 'webview.platforms.edgechromium', 'webview.platforms.winforms'],
     hookspath=[],
     hooksconfig={},

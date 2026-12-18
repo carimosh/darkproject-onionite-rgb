@@ -3,6 +3,7 @@
 > 🇬🇧 **English** | [🇷🇺 Русский](README.ru.md)
 
 [![Windows](https://img.shields.io/badge/OS-Windows%2010%20%2F%2011-0078D6?logo=windows)](https://github.com/carimosh/darkproject-onionite-rgb/releases)
+[![CI](https://github.com/carimosh/darkproject-onionite-rgb/actions/workflows/ci.yml/badge.svg)](https://github.com/carimosh/darkproject-onionite-rgb/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Flash Wear](https://img.shields.io/badge/Flash%20Writes-0%20(RAM--only%200x21)-2ecc71)](#zero-flash-wear-architecture)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -145,4 +146,5 @@ Custom firmware patching carries inherent hardware risk. While the RAM-Direct V2
 
 ## License
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines and [SECURITY.md](SECURITY.md) for reporting issues.  
 [MIT](LICENSE)

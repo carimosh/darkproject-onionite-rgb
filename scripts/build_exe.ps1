@@ -61,4 +61,15 @@ $BuiltExe = Join-Path $Root "dist\OnioniteRGB.exe"
 $TargetExe = Join-Path $Root "OnioniteRGB.exe"
 Copy-Item -Path $BuiltExe -Destination $TargetExe -Force
 
-Write-Host "Build completed: $TargetExe"
+$ArchiveList = python -m PyInstaller.utils.cliutils.archive_viewer -r -b $TargetExe 2>&1 | Out-String
+if ($LASTEXITCODE -ne 0) {
+    throw "Failed to inspect built OnioniteRGB.exe archive"
+}
+if ($ArchiveList -match "keyboard_state_backup\.json") {
+    throw "Privacy guard failed: keyboard_state_backup.json was unexpectedly bundled into OnioniteRGB.exe"
+}
+if (($ArchiveList -notmatch "DPKB_ONIONITE_87_ANSI_V28_stock\.bin") -or ($ArchiveList -notmatch "onionite_v28_ram_direct\.bin")) {
+    throw "Missing required firmware binaries inside OnioniteRGB.exe"
+}
+
+Write-Host "Build completed and archive verified clean: $TargetExe"

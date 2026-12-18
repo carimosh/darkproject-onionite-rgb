@@ -1,0 +1,51 @@
+name: Windows CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Syntax check & fresh-clone pytest
+        shell: pwsh
+        run: |
+          python -m py_compile app_main.py server/*.py firmware/*.py scripts/*.py tests/*.py
+          python -m pytest -v tests/test_all.py
+
+      - name: Build firmware patch, verify Flash safety, and build EXE
+        shell: pwsh
+        run: |
+          .\scripts\build_exe.ps1
+
+      - name: Run full pytest suite (including firmware patch build & verify)
+        shell: pwsh
+        run: |
+          python -m pytest -v tests/test_all.py
+
+      - name: Upload built OnioniteRGB.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OnioniteRGB-windows-x64
+          path: OnioniteRGB.exe
+          if-no-files-found: error

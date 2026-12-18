@@ -3,6 +3,7 @@
 > [🇬🇧 English](README.md) | 🇷🇺 **Русский**
 
 [![Windows](https://img.shields.io/badge/ОС-Windows%2010%20%2F%2011-0078D6?logo=windows)](https://github.com/carimosh/darkproject-onionite-rgb/releases)
+[![CI](https://github.com/carimosh/darkproject-onionite-rgb/actions/workflows/ci.yml/badge.svg)](https://github.com/carimosh/darkproject-onionite-rgb/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Flash Wear](https://img.shields.io/badge/Запись%20во%20Flash-0%20(RAM--only%200x21)-2ecc71)](#безопасность-flash-памяти-zero-flash-wear)
 [![License: MIT](https://img.shields.io/badge/Лицензия-MIT-yellow.svg)](LICENSE)
@@ -145,4 +146,5 @@ python firmware/verify_patch.py
 
 ## Лицензия
 
+Рекомендации для контрибьюторов: [CONTRIBUTING.md](CONTRIBUTING.md) | Политика безопасности: [SECURITY.md](SECURITY.md)  
 [MIT](LICENSE)

@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,15 +22,20 @@ from server.led_map import CAVA_BANDS, COLS, LED_CODES, PHYS_BAND, PHYS_X, PIXEL
 from server.screen_capture import downscale_frame_to_grid
 
 
+STOCK_BIN_PATH = ROOT / "backup" / "DPKB_ONIONITE_87_ANSI_V28_stock.bin"
+
+
+@pytest.mark.skipif(
+    not STOCK_BIN_PATH.exists(),
+    reason="Stock V28 firmware binary not downloaded yet (run scripts/build_exe.ps1 or scripts/backup_keyboard.py)",
+)
 def test_firmware_patch_builds_and_verifies(tmp_path: Path) -> None:
-    stock_path = ROOT / "backup" / "DPKB_ONIONITE_87_ANSI_V28_stock.bin"
-    assert stock_path.exists()
-    patched, meta = build_patch_bytes(stock_path.read_bytes())
+    patched, meta = build_patch_bytes(STOCK_BIN_PATH.read_bytes())
     assert len(patched) == STOCK_SIZE
     assert meta["cave_used_bytes"] <= meta["cave_capacity_bytes"]
     out = tmp_path / "patched.bin"
     out.write_bytes(patched)
-    verify_patched_image(stock_path, out)
+    verify_patched_image(STOCK_BIN_PATH, out)
 
 
 def test_rgb565_roundtrip_and_packet() -> None:
@@ -164,6 +170,12 @@ def test_no_leftover_debug_or_personal_paths() -> None:
     assert 'mode == "rainbow"' not in effects_txt
     app_main_txt = (ROOT / "app_main.py").read_text(encoding="utf-8").lower()
     assert '"rainbow"' not in app_main_txt
+
+    # Ensure PyInstaller spec never globs personal keyboard backups into the distributable EXE
+    spec_txt = (ROOT / "OnioniteRGB.spec").read_text(encoding="utf-8")
+    assert "('backup', 'backup')" not in spec_txt
+    assert "DPKB_ONIONITE_87_ANSI_V28_stock.bin" in spec_txt
+    assert "onionite_v28_ram_direct.bin" in spec_txt
 
 
 def test_cava_physical_order_and_black_background() -> None:
